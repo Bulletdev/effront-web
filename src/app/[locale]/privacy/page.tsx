@@ -23,6 +23,7 @@ export default async function PrivacyPage({ params }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations("Privacy");
+  const tContact = await getTranslations("Contact");
   const sections = t.raw("sections") as { title: string; body: string }[];
 
   return (
@@ -52,12 +53,12 @@ export default async function PrivacyPage({ params }: Props) {
 
           <div className="contact-block">
             <a
-              href="mailto:contato@effront.gg"
+              href={`mailto:${tContact("email")}`}
               className="contact-mail"
               target="_blank"
               rel="noopener noreferrer"
             >
-              contato@effront.gg
+              {tContact("email")}
             </a>
           </div>
         </div>

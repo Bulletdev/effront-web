@@ -207,7 +207,8 @@
   "Contact": {
     "sectionLabel": "Contact",
     "heading": "Want to know if your game or platform holds up? Talk to the people who'll actually test it.",
-    "sub": "No forms, no funnel, scope discussed directly by email, with the people who write the exploit"
+    "sub": "No forms, no funnel, scope discussed directly by email, with the people who write the exploit",
+    "email": "contact@effront.gg"
   },
   "About": {
     "kicker": "About",
@@ -261,7 +262,7 @@
     "sections": [
       {
         "title": "1. Information we collect",
-        "body": "This site has no accounts, no sign-up forms, and no cookie-based tracking. The only information we receive is whatever you choose to send us: if you email contato@effront.gg (a job application, a scope inquiry, a general question), we receive your email address, name, and whatever else you include in that message. Standard web server logs (IP address, browser type, pages requested) may be collected by our hosting provider for security and uptime purposes."
+        "body": "This site has no accounts, no sign-up forms, and no cookie-based tracking. The only information we receive is whatever you choose to send us: if you email contact@effront.gg (a job application, a scope inquiry, a general question), we receive your email address, name, and whatever else you include in that message. Standard web server logs (IP address, browser type, pages requested) may be collected by our hosting provider for security and uptime purposes."
       },
       {
         "title": "2. How we use it",
@@ -277,11 +278,11 @@
       },
       {
         "title": "5. Security",
-        "body": "Email sent to contato@effront.gg travels through our email provider's standard security. This site doesn't handle passwords, payment data, or player accounts -- any system we test under a client engagement is covered by that engagement's own data-handling terms, not this policy."
+        "body": "Email sent to contact@effront.gg travels through our email provider's standard security. This site doesn't handle passwords, payment data, or player accounts -- any system we test under a client engagement is covered by that engagement's own data-handling terms, not this policy."
       },
       {
         "title": "6. Your rights (LGPD)",
-        "body": "You can ask us, at any time, to: tell you what we have on file about you; correct it; delete it; send you a copy. Contact contato@effront.gg for any of this."
+        "body": "You can ask us, at any time, to: tell you what we have on file about you; correct it; delete it; send you a copy. Contact contact@effront.gg for any of this."
       },
       {
         "title": "7. Children's privacy",
@@ -297,7 +298,7 @@
       },
       {
         "title": "10. Contact",
-        "body": "contato@effront.gg"
+        "body": "contact@effront.gg"
       }
     ],
     "note": "This text was written in-house based on what effront.gg actually does today. We recommend a formal legal review before treating it as a definitive document."

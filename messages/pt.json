@@ -203,7 +203,8 @@
   "Contact": {
     "sectionLabel": "Contato",
     "heading": "Quer saber se seu jogo ou plataforma aguenta? Fale com quem vai testar de verdade.",
-    "sub": "Sem formulário, sem funil, escopo discutido direto por e-mail, com quem escreve o exploit"
+    "sub": "Sem formulário, sem funil, escopo discutido direto por e-mail, com quem escreve o exploit",
+    "email": "contato@effront.gg"
   },
   "About": {
     "kicker": "Sobre",

@@ -226,12 +226,12 @@ export default async function AboutPage({ params }: Props) {
             <h2>{tContact("heading")}</h2>
             <div className="btn-row">
               <a
-                href="mailto:contato@effront.gg"
+                href={`mailto:${tContact("email")}`}
                 className="btn-tactical"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                contato@effront.gg
+                {tContact("email")}
               </a>
             </div>
           </Reveal>

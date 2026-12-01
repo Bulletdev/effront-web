@@ -203,7 +203,8 @@
   "Contact": {
     "sectionLabel": "Contacto",
     "heading": "¿Quieres saber si tu juego o plataforma aguanta? Habla con quienes realmente lo van a probar.",
-    "sub": "Sin formularios, sin funnel, alcance discutido directo por email, con quienes escriben el exploit"
+    "sub": "Sin formularios, sin funnel, alcance discutido directo por email, con quienes escriben el exploit",
+    "email": "contact@effront.gg"
   },
   "About": {
     "kicker": "Nosotros",
@@ -257,7 +258,7 @@
     "sections": [
       {
         "title": "1. Información que recolectamos",
-        "body": "Este sitio no tiene cuentas, no tiene formulario de registro y no usa rastreo por cookies. La única información que recibimos es lo que tú decidas enviarnos: si envías un email a contato@effront.gg (una postulación, una consulta de alcance, una pregunta general), recibimos tu dirección de email, nombre, y lo que más incluyas en ese mensaje. Los logs estándar del servidor web (dirección IP, tipo de navegador, páginas solicitadas) pueden ser recolectados por nuestro proveedor de hosting por motivos de seguridad y disponibilidad."
+        "body": "Este sitio no tiene cuentas, no tiene formulario de registro y no usa rastreo por cookies. La única información que recibimos es lo que tú decidas enviarnos: si envías un email a contact@effront.gg (una postulación, una consulta de alcance, una pregunta general), recibimos tu dirección de email, nombre, y lo que más incluyas en ese mensaje. Los logs estándar del servidor web (dirección IP, tipo de navegador, páginas solicitadas) pueden ser recolectados por nuestro proveedor de hosting por motivos de seguridad y disponibilidad."
       },
       {
         "title": "2. Cómo lo usamos",
@@ -273,11 +274,11 @@
       },
       {
         "title": "5. Seguridad",
-        "body": "Los emails enviados a contato@effront.gg viajan a través de la seguridad estándar de nuestro proveedor de email. Este sitio no maneja contraseñas, datos de pago ni cuentas de jugador -- cualquier sistema que probemos en un engagement con cliente se cubre por los términos de tratamiento de datos de ese engagement, no por esta política."
+        "body": "Los emails enviados a contact@effront.gg viajan a través de la seguridad estándar de nuestro proveedor de email. Este sitio no maneja contraseñas, datos de pago ni cuentas de jugador -- cualquier sistema que probemos en un engagement con cliente se cubre por los términos de tratamiento de datos de ese engagement, no por esta política."
       },
       {
         "title": "6. Tus derechos (LGPD)",
-        "body": "Puedes pedirnos, en cualquier momento: que te digamos qué tenemos registrado sobre ti; corregirlo; borrarlo; enviarte una copia. Contacta a contato@effront.gg para cualquiera de estas solicitudes."
+        "body": "Puedes pedirnos, en cualquier momento: que te digamos qué tenemos registrado sobre ti; corregirlo; borrarlo; enviarte una copia. Contacta a contact@effront.gg para cualquiera de estas solicitudes."
       },
       {
         "title": "7. Privacidad de menores",
@@ -293,7 +294,7 @@
       },
       {
         "title": "10. Contacto",
-        "body": "contato@effront.gg"
+        "body": "contact@effront.gg"
       }
     ],
     "note": "Este texto fue escrito internamente en base a lo que effront.gg realmente hace hoy. Recomendamos una revisión legal formal antes de tratarlo como documento definitivo."

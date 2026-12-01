@@ -29,6 +29,7 @@ export default async function VagaPage({ params }: Props) {
 
   const t = await getTranslations("Vaga");
   const tCareers = await getTranslations("Careers");
+  const tContact = await getTranslations("Contact");
   const vaga = VAGAS.find((v) => v.id === id);
 
   if (!vaga) {
@@ -88,8 +89,8 @@ export default async function VagaPage({ params }: Props) {
           <div className="vg-body" dangerouslySetInnerHTML={{ __html: vaga.body[loc] }} />
           <CtaBand
             heading={t("apply")}
-            href={`mailto:contato@effront.gg?subject=${encodeURIComponent("[Vaga] " + vaga.title[loc])}`}
-            cta="contato@effront.gg"
+            href={`mailto:${tContact("email")}?subject=${encodeURIComponent("[Vaga] " + vaga.title[loc])}`}
+            cta={tContact("email")}
           />
         </div>
       </section>

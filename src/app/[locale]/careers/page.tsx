@@ -26,6 +26,7 @@ export default async function CareersPage({ params }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations("Careers");
+  const tContact = await getTranslations("Contact");
 
   return (
     <>
@@ -90,12 +91,12 @@ export default async function CareersPage({ params }: Props) {
             <h2>{t("ctaH2")}</h2>
             <div className="btn-row">
               <a
-                href="mailto:contato@effront.gg"
+                href={`mailto:${tContact("email")}`}
                 className="btn-tactical"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                contato@effront.gg
+                {tContact("email")}
               </a>
             </div>
           </Reveal>
