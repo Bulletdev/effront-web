@@ -771,6 +771,7 @@ html[lang="ko"] .hero h1 .lead {
 .showcase {
   position: relative;
   padding: 40px 0 20px;
+  overflow: hidden;
 }
 .showcase-track {
   position: relative;
