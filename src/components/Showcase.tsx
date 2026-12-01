@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode, type TouchEvent } from "react";
 
-type Props = {
+interface Props {
   children: ReactNode[];
   className?: string;
   autoplay?: number;
-};
+}
 
 export function Showcase({ children, className, autoplay = 5000 }: Props) {
   const count = children.length;
@@ -14,11 +14,18 @@ export function Showcase({ children, className, autoplay = 5000 }: Props) {
   const touchRef = useRef(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const go = useCallback((idx: number) => setActive(((idx % count) + count) % count), [count]);
+  const go = useCallback(
+    (idx: number) => {
+      setActive(((idx % count) + count) % count);
+    },
+    [count],
+  );
 
   const startTimer = useCallback(() => {
     if (!autoplay) return;
-    timerRef.current = setInterval(() => setActive((p) => (p + 1) % count), autoplay);
+    timerRef.current = setInterval(() => {
+      setActive((p) => (p + 1) % count);
+    }, autoplay);
   }, [autoplay, count]);
 
   const pause = useCallback(() => {

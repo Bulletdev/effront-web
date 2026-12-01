@@ -11,12 +11,12 @@ export function Carousel({ children, className }: { children: ReactNode[]; class
     const track = trackRef.current;
     if (!track) return;
 
-    const items = Array.from(track.children) as HTMLElement[];
+    const slides = track.querySelectorAll<HTMLElement>(".carousel-slide");
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            const idx = items.indexOf(entry.target as HTMLElement);
+            const idx = Array.prototype.indexOf.call(slides, entry.target);
             if (idx !== -1) setActive(idx);
           }
         }
@@ -24,15 +24,22 @@ export function Carousel({ children, className }: { children: ReactNode[]; class
       { root: track, threshold: 0.6 },
     );
 
-    for (const item of items) observer.observe(item);
-    return () => observer.disconnect();
+    slides.forEach((slide) => {
+      observer.observe(slide);
+    });
+    return () => {
+      observer.disconnect();
+    };
   }, [count]);
 
   const scrollTo = useCallback((idx: number) => {
     const track = trackRef.current;
     if (!track) return;
-    const item = track.children[idx] as HTMLElement | undefined;
-    item?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    const slides = track.querySelectorAll<HTMLElement>(".carousel-slide");
+    const target = slides[idx];
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    }
   }, []);
 
   return (
@@ -53,7 +60,9 @@ export function Carousel({ children, className }: { children: ReactNode[]; class
               className="carousel-dot"
               aria-label={`Slide ${i + 1}`}
               style={{ opacity: i === active ? 1 : 0.4 }}
-              onClick={() => scrollTo(i)}
+              onClick={() => {
+                scrollTo(i);
+              }}
             />
           ))}
         </div>
