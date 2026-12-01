@@ -254,7 +254,7 @@ export default async function LandingPage({ params }: Props) {
               <Accordion items={toAccordionItems(capPieces)} />
             </div>
             <a
-              href="mailto:contato@effront.gg"
+              href={`mailto:${tContact("email")}`}
               className="btn-tactical mt-12"
               target="_blank"
               rel="noopener noreferrer"
@@ -304,12 +304,12 @@ export default async function LandingPage({ params }: Props) {
             <h2>{tContact("heading")}</h2>
             <div className="btn-row">
               <a
-                href="mailto:contato@effront.gg"
+                href={`mailto:${tContact("email")}`}
                 className="btn-tactical"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                contato@effront.gg
+                {tContact("email")}
               </a>
             </div>
           </Reveal>
