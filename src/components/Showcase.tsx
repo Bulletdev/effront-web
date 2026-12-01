@@ -12,28 +12,44 @@ export function Showcase({ children, className, autoplay = 5000 }: Props) {
   const count = children.length;
   const [active, setActive] = useState(0);
   const touchRef = useRef(0);
-  const timerRef = useRef<ReturnType<typeof setInterval>>(undefined);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const go = useCallback((idx: number) => setActive(((idx % count) + count) % count), [count]);
 
-  useEffect(() => {
+  const startTimer = useCallback(() => {
     if (!autoplay) return;
     timerRef.current = setInterval(() => setActive((p) => (p + 1) % count), autoplay);
-    return () => clearInterval(timerRef.current);
   }, [autoplay, count]);
 
-  const pause = () => clearInterval(timerRef.current);
+  const pause = useCallback(() => {
+    if (timerRef.current !== null) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
 
-  const onTouchStart = (e: TouchEvent) => {
-    touchRef.current = e.touches[0].clientX;
-    pause();
-  };
-  const onTouchEnd = (e: TouchEvent) => {
-    const dx = e.changedTouches[0].clientX - touchRef.current;
-    if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
-  };
+  useEffect(() => {
+    startTimer();
+    return pause;
+  }, [startTimer, pause]);
 
-  const getStyle = (i: number) => {
+  const onTouchStart = useCallback(
+    (e: TouchEvent) => {
+      touchRef.current = e.touches[0].clientX;
+      pause();
+    },
+    [pause],
+  );
+
+  const onTouchEnd = useCallback(
+    (e: TouchEvent) => {
+      const dx = e.changedTouches[0].clientX - touchRef.current;
+      if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+    },
+    [go, active],
+  );
+
+  const getStyle = (i: number): React.CSSProperties => {
     let diff = i - active;
     if (diff > count / 2) diff -= count;
     if (diff < -count / 2) diff += count;
@@ -48,7 +64,7 @@ export function Showcase({ children, className, autoplay = 5000 }: Props) {
       transform: `translateX(${tx}%) scale(${scale})`,
       opacity,
       zIndex: z,
-      pointerEvents: (diff === 0 ? "auto" : "none") as "auto" | "none",
+      pointerEvents: diff === 0 ? "auto" : "none",
     };
   };
 
@@ -56,10 +72,7 @@ export function Showcase({ children, className, autoplay = 5000 }: Props) {
     <div
       className={`showcase ${className ?? ""}`}
       onMouseEnter={pause}
-      onMouseLeave={() => {
-        if (!autoplay) return;
-        timerRef.current = setInterval(() => setActive((p) => (p + 1) % count), autoplay);
-      }}
+      onMouseLeave={startTimer}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
@@ -69,7 +82,9 @@ export function Showcase({ children, className, autoplay = 5000 }: Props) {
             key={i}
             className="showcase-card"
             style={getStyle(i)}
-            onClick={() => i !== active && go(i)}
+            onClick={() => {
+              if (i !== active) go(i);
+            }}
           >
             {child}
           </div>
