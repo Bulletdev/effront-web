@@ -15,7 +15,7 @@ export type CapPiece = {
 
 // Single red accent per the brand tokens — every piece hovers the same tint,
 // no rainbow of unrelated colors.
-const ACCENTS = ["200, 155, 60"] as const;
+const ACCENTS = ["255, 255, 255"] as const;
 
 export function CapabilitiesPuzzle({ items }: { items: CapPiece[] }) {
   const d = CAP_PUZZLE;

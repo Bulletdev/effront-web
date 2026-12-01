@@ -9,11 +9,10 @@ import { Icon, type IconName } from "@/components/Icon";
 import { Accordion } from "@/components/Accordion";
 import { Statement, withSentenceBreaks } from "@/components/Statement";
 import { Reveal } from "@/components/Reveal";
-import { Credentials } from "@/components/Credentials";
 import { ClientLogos } from "@/components/ClientLogos";
 import { HeroFx } from "@/components/HeroFx";
+import { ColorSpotlight } from "@/components/ColorSpotlight";
 import { SERVICES } from "@/data/services";
-import { CREDENTIALS } from "@/data/credentials";
 import { CLIENTS } from "@/data/clients";
 import type { Locale } from "@/i18n/routing";
 
@@ -63,17 +62,21 @@ export default async function LandingPage({ params }: Props) {
   const tMission = await getTranslations("Mission");
   const tCap = await getTranslations("Capabilities");
   const tServ = await getTranslations("Services");
-  const tCred = await getTranslations("Credentials");
+  const tPortfolio = await getTranslations("Portfolio");
   const tClients = await getTranslations("Clients");
   const tContact = await getTranslations("Contact");
 
-  // sections 01-03 are always shown; credentials/clients render only once
-  // real data exists (see src/data/credentials.ts, src/data/clients.ts), so
-  // the running index shifts to keep numbering contiguous either way
-  const showCredentials = CREDENTIALS.length > 0;
+  const PORTFOLIO_CARDS = [
+    { image: "/web-api-pentesting.png", key: "webApi" },
+    { image: "/attack-surface-mapping.png", key: "attackSurface" },
+    { image: "/cloud-container-security.png", key: "cloud" },
+    { image: "/reverse-engineering.png", key: "reverseEng" },
+    { image: "/vulnerability-assessment.png", key: "vulnAssess" },
+    { image: "/threat-hunting-detection.png", key: "threatHunting" },
+  ] as const;
+
   const showClients = CLIENTS.length > 0;
-  let sectionIdx = 3;
-  const credIdx = showCredentials ? ++sectionIdx : null;
+  let sectionIdx = 4;
   const clientsIdx = showClients ? ++sectionIdx : null;
   const contactIdx = ++sectionIdx;
   const pad = (n: number) => String(n).padStart(2, "0");
@@ -105,15 +108,20 @@ export default async function LandingPage({ params }: Props) {
       <SiteNav locale={locale as Locale} pathname="/" />
 
       <header className="hero">
-        <HeroFx />
-        <div
-          className="absolute inset-0 bg-cover bg-[center_right] bg-no-repeat opacity-50"
-          style={{ backgroundImage: "url('/brandkit/FortalezaCibernéticaHero.png')" }}
+        <video
+          className="hero-video"
+          src="/LogoHeroEffront.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
           aria-hidden="true"
         />
+        <HeroFx />
         <div className="hero-scrim" aria-hidden="true" />
         <div className="wrap relative z-10">
-          <div className="hero-copy flex flex-col items-center text-center md:items-start md:text-left">
+          <div className="hero-copy flex flex-col items-center text-center">
             <h1>
               <span className="lead">{tHero("lead")}</span>{" "}
               <span className="gold glitch">
@@ -126,19 +134,11 @@ export default async function LandingPage({ params }: Props) {
                 </span>
               </span>
             </h1>
-            <p
-              className="hero-sub"
-              dangerouslySetInnerHTML={{ __html: withSentenceBreaks(tHero.raw("sub")) }}
-            />
             <div className="hero-ctas">
               <Link href="/services" className="btn-tactical btn-tactical--ghost">
                 {tHero("ctaLearn")}
               </Link>
             </div>
-            <p
-              className="hero-note"
-              dangerouslySetInnerHTML={{ __html: withSentenceBreaks(tHero.raw("note")) }}
-            />
           </div>
         </div>
       </header>
@@ -165,12 +165,13 @@ export default async function LandingPage({ params }: Props) {
         </div>
       </section>
 
-      <section id="servicos" className="has-ghost relative overflow-hidden">
+      <ColorSpotlight as="section" id="servicos" className="has-ghost relative overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.14]"
           style={{ backgroundImage: "url('/brandkit/heroidea.png')" }}
           aria-hidden="true"
         />
+        <div className="color-spot-cover" aria-hidden="true" />
         <div
           className="absolute inset-0 bg-gradient-to-b from-[var(--bg)] via-transparent to-[var(--bg)]"
           aria-hidden="true"
@@ -199,6 +200,36 @@ export default async function LandingPage({ params }: Props) {
             </Link>
           </Reveal>
         </div>
+      </ColorSpotlight>
+
+      <section id="portfolio" className="section-band">
+        <div className="wrap">
+          <Reveal>
+            <div className="sec-label">
+              <span className="idx">03</span>
+              <span>{tPortfolio("sectionLabel")}</span>
+            </div>
+            <div className="cap-head">
+              <h2>{tPortfolio("heading")}</h2>
+              <p>{tPortfolio("intro")}</p>
+            </div>
+            <div className="portfolio-grid">
+              {PORTFOLIO_CARDS.map((card) => (
+                <div key={card.key} className="portfolio-card">
+                  <Image
+                    src={card.image}
+                    alt={tPortfolio(`cards.${card.key}`)}
+                    width={800}
+                    height={600}
+                  />
+                  <div className="portfolio-card-overlay">
+                    <span className="portfolio-card-title">{tPortfolio(`cards.${card.key}`)}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       <section id="capacidades" className="has-ghost">
@@ -208,7 +239,7 @@ export default async function LandingPage({ params }: Props) {
         <div className="wrap">
           <Reveal>
             <div className="sec-label">
-              <span className="idx">03</span>
+              <span className="idx">04</span>
               <span>{tCap("sectionLabel")}</span>
             </div>
             <div className="cap-head">
@@ -233,20 +264,6 @@ export default async function LandingPage({ params }: Props) {
         </div>
       </section>
 
-      {showCredentials && (
-        <section id="credenciais">
-          <div className="wrap">
-            <Reveal>
-              <div className="sec-label">
-                <span className="idx">{pad(credIdx!)}</span>
-                <span>{tCred("sectionLabel")}</span>
-              </div>
-              <Credentials heading={tCred("heading")} intro={tCred("intro")} />
-            </Reveal>
-          </div>
-        </section>
-      )}
-
       {showClients && (
         <section id="clientes">
           <div className="wrap">
@@ -267,7 +284,7 @@ export default async function LandingPage({ params }: Props) {
         </section>
       )}
 
-      <section id="contato" className="contact-banner">
+      <ColorSpotlight as="section" id="contato" className="contact-banner">
         <Image
           src="/brandkit/Gárgula Cibernética e Matriz BináriaCOntact.png"
           alt=""
@@ -276,6 +293,7 @@ export default async function LandingPage({ params }: Props) {
           className="contact-banner-bg"
           aria-hidden="true"
         />
+        <div className="color-spot-cover" aria-hidden="true" />
         <div className="contact-banner-overlay">
           <Reveal>
             <div className="sec-label">
@@ -296,7 +314,7 @@ export default async function LandingPage({ params }: Props) {
           </Reveal>
         </div>
         <p className="contact-manifesto">{tContact("sub")}</p>
-      </section>
+      </ColorSpotlight>
 
       <div className="watermark" aria-hidden="true">
         <span>EFFRONT</span>

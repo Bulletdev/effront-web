@@ -181,6 +181,19 @@
       ]
     }
   },
+  "Portfolio": {
+    "sectionLabel": "Portfolio",
+    "heading": "What we deliver.",
+    "intro": "End-to-end offensive security engagements, from recon to remediation.",
+    "cards": {
+      "webApi": "Web & API Pentesting",
+      "attackSurface": "Attack Surface Mapping",
+      "cloud": "Cloud & Container Security",
+      "reverseEng": "Reverse Engineering & Binary Analysis",
+      "vulnAssess": "Vulnerability Assessment & Reporting",
+      "threatHunting": "Threat Hunting & Detection"
+    }
+  },
   "Credentials": {
     "sectionLabel": "Real findings",
     "heading": "Not a generic case study.",

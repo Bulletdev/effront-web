@@ -22,16 +22,16 @@ type Props = { params: Promise<{ locale: string }> };
 
 const SWATCHES = [
   {
-    hex: "#c89b3c",
+    hex: "#ffffff",
     key: "c1" as const,
-    style: "linear-gradient(135deg, #c89b3c, rgba(200,155,60,0))",
+    style: "#ffffff",
   },
   {
-    hex: "#0596aa",
+    hex: "#999999",
     key: "c2" as const,
-    style: "linear-gradient(135deg, #0596aa, rgba(5,150,170,0))",
+    style: "linear-gradient(135deg, #999999, rgba(153,153,153,0))",
   },
-  { hex: "#0a0e1a", key: "c3" as const, style: "#0a0e1a" },
+  { hex: "#000000", key: "c3" as const, style: "#000000" },
 ];
 
 export default async function MediaKitPage({ params }: Props) {

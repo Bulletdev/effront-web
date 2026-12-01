@@ -177,6 +177,19 @@
       ]
     }
   },
+  "Portfolio": {
+    "sectionLabel": "Portfolio",
+    "heading": "Lo que entregamos.",
+    "intro": "Compromisos de seguridad ofensiva de extremo a extremo, del reconocimiento a la remediacion.",
+    "cards": {
+      "webApi": "Pentest Web & API",
+      "attackSurface": "Mapeo de Superficie de Ataque",
+      "cloud": "Seguridad en Cloud & Contenedores",
+      "reverseEng": "Ingenieria Inversa & Analisis de Binarios",
+      "vulnAssess": "Evaluacion de Vulnerabilidades & Reporte",
+      "threatHunting": "Threat Hunting & Deteccion"
+    }
+  },
   "Credentials": {
     "sectionLabel": "Hallazgos reales",
     "heading": "No es un caso de estudio genérico.",
