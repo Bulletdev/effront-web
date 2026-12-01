@@ -7,11 +7,12 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { CapabilitiesPuzzle, type CapPiece } from "@/components/CapabilitiesPuzzle";
 import { Icon, type IconName } from "@/components/Icon";
 import { Accordion } from "@/components/Accordion";
-import { Statement, withSentenceBreaks } from "@/components/Statement";
+import { Statement } from "@/components/Statement";
 import { Reveal } from "@/components/Reveal";
 import { ClientLogos } from "@/components/ClientLogos";
 import { HeroFx } from "@/components/HeroFx";
 import { ColorSpotlight } from "@/components/ColorSpotlight";
+import { Showcase } from "@/components/Showcase";
 import { SERVICES } from "@/data/services";
 import { CLIENTS } from "@/data/clients";
 import type { Locale } from "@/i18n/routing";
@@ -213,7 +214,7 @@ export default async function LandingPage({ params }: Props) {
               <h2>{tPortfolio("heading")}</h2>
               <p>{tPortfolio("intro")}</p>
             </div>
-            <div className="portfolio-grid">
+            <Showcase>
               {PORTFOLIO_CARDS.map((card) => (
                 <div key={card.key} className="portfolio-card">
                   <Image
@@ -227,7 +228,7 @@ export default async function LandingPage({ params }: Props) {
                   </div>
                 </div>
               ))}
-            </div>
+            </Showcase>
           </Reveal>
         </div>
       </section>
