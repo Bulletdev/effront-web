@@ -8,6 +8,7 @@ import { Icon } from "@/components/Icon";
 import { Statement } from "@/components/Statement";
 import { Reveal } from "@/components/Reveal";
 import { ColorSpotlight } from "@/components/ColorSpotlight";
+import { Carousel } from "@/components/Carousel";
 import { SERVICES } from "@/data/services";
 import type { Locale } from "@/i18n/routing";
 
@@ -61,7 +62,7 @@ export default async function ServicesPage({ params }: Props) {
       <section>
         <div className="wrap">
           <Reveal>
-            <div className="g3 grid">
+            <Carousel>
               {overview.map((s) => (
                 <a
                   key={s.id}
@@ -75,7 +76,7 @@ export default async function ServicesPage({ params }: Props) {
                   <p className="text-[15px] leading-[1.5] text-(--fg)">{s.tagline}</p>
                 </a>
               ))}
-            </div>
+            </Carousel>
           </Reveal>
         </div>
       </section>
