@@ -7,6 +7,9 @@ import { Statement } from "@/components/Statement";
 import { Reveal } from "@/components/Reveal";
 import { Accordion } from "@/components/Accordion";
 import { ReadMore } from "@/components/ReadMore";
+import { Credentials } from "@/components/Credentials";
+import { ColorSpotlight } from "@/components/ColorSpotlight";
+import { CREDENTIALS } from "@/data/credentials";
 import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({
@@ -60,7 +63,9 @@ export default async function AboutPage({ params }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations("About");
+  const tCred = await getTranslations("Credentials");
   const tContact = await getTranslations("Contact");
+  const showCredentials = CREDENTIALS.length > 0;
 
   const milestones = [
     { date: t("tl1d"), title: t("tl1t"), body: t("tl1") },
@@ -73,12 +78,13 @@ export default async function AboutPage({ params }: Props) {
     <>
       <SiteNav locale={locale as Locale} pathname="/about" />
 
-      <header className="page-hero relative overflow-hidden">
+      <ColorSpotlight as="header" className="page-hero relative overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.14]"
           style={{ backgroundImage: "url('/brandkit/heroidea.png')" }}
           aria-hidden="true"
         />
+        <div className="color-spot-cover" aria-hidden="true" />
         <div
           className="absolute inset-0 bg-gradient-to-b from-[var(--bg)] via-transparent to-[var(--bg)]"
           aria-hidden="true"
@@ -97,7 +103,7 @@ export default async function AboutPage({ params }: Props) {
             }}
           />
         </div>
-      </header>
+      </ColorSpotlight>
 
       <section id="historia">
         <div className="wrap">
@@ -187,7 +193,21 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
 
-      <section id="contato" className="contact-banner">
+      {showCredentials && (
+        <section id="credenciais">
+          <div className="wrap">
+            <Reveal>
+              <div className="sec-label">
+                <span className="idx">04</span>
+                <span>{tCred("sectionLabel")}</span>
+              </div>
+              <Credentials heading={tCred("heading")} intro={tCred("intro")} />
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      <ColorSpotlight as="section" id="contato" className="contact-banner">
         <Image
           src="/brandkit/Gárgula Cibernética e Matriz BináriaCOntact.png"
           alt=""
@@ -196,10 +216,11 @@ export default async function AboutPage({ params }: Props) {
           className="contact-banner-bg"
           aria-hidden="true"
         />
+        <div className="color-spot-cover" aria-hidden="true" />
         <div className="contact-banner-overlay">
           <Reveal>
             <div className="sec-label">
-              <span className="idx">04</span>
+              <span className="idx">{showCredentials ? "05" : "04"}</span>
               <span>{tContact("sectionLabel")}</span>
             </div>
             <h2>{tContact("heading")}</h2>
@@ -216,7 +237,7 @@ export default async function AboutPage({ params }: Props) {
           </Reveal>
         </div>
         <p className="contact-manifesto">{tContact("sub")}</p>
-      </section>
+      </ColorSpotlight>
 
       <SiteFooter />
     </>

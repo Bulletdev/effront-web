@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Icon } from "@/components/Icon";
 import { Statement } from "@/components/Statement";
 import { Reveal } from "@/components/Reveal";
+import { ColorSpotlight } from "@/components/ColorSpotlight";
 import { SERVICES } from "@/data/services";
 import type { Locale } from "@/i18n/routing";
 
@@ -38,7 +39,8 @@ export default async function ServicesPage({ params }: Props) {
     <>
       <SiteNav locale={locale as Locale} pathname="/services" />
 
-      <header className="page-hero">
+      <ColorSpotlight as="header" className="page-hero">
+        <div className="color-spot-cover" aria-hidden="true" />
         <div className="wrap">
           <div className="page-hero-grid">
             <div>
@@ -54,7 +56,7 @@ export default async function ServicesPage({ params }: Props) {
             </div>
           </div>
         </div>
-      </header>
+      </ColorSpotlight>
 
       <section>
         <div className="wrap">
@@ -94,11 +96,14 @@ export default async function ServicesPage({ params }: Props) {
           const art = bandArt[s.id];
           return (
             <Reveal key={s.id}>
-              <div className={`prod-band ${i % 2 === 1 ? "alt" : ""}`} id={s.id}>
+              <ColorSpotlight className={`prod-band ${i % 2 === 1 ? "alt" : ""}`} id={s.id}>
                 {art && (
-                  <div className="prod-band-art" aria-hidden="true">
-                    <Image src={art} alt="" width={800} height={600} />
-                  </div>
+                  <>
+                    <div className="prod-band-art" aria-hidden="true">
+                      <Image src={art} alt="" width={800} height={600} />
+                    </div>
+                    <div className="color-spot-cover" aria-hidden="true" />
+                  </>
                 )}
                 <div className="wrap">
                   <span className="prod-eyebrow">{copy.eyebrow}</span>
@@ -131,7 +136,7 @@ export default async function ServicesPage({ params }: Props) {
                     </div>
                   </div>
                 </div>
-              </div>
+              </ColorSpotlight>
             </Reveal>
           );
         })}

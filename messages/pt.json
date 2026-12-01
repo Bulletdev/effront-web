@@ -177,6 +177,19 @@
       ]
     }
   },
+  "Portfolio": {
+    "sectionLabel": "Portfolio",
+    "heading": "O que entregamos.",
+    "intro": "Engajamentos ofensivos de ponta a ponta, do reconhecimento a remediacao.",
+    "cards": {
+      "webApi": "Pentest Web & API",
+      "attackSurface": "Mapeamento de Superficie de Ataque",
+      "cloud": "Seguranca em Cloud & Containers",
+      "reverseEng": "Engenharia Reversa & Analise de Binarios",
+      "vulnAssess": "Avaliacao de Vulnerabilidades & Relatorio",
+      "threatHunting": "Threat Hunting & Deteccao"
+    }
+  },
   "Credentials": {
     "sectionLabel": "Achados reais",
     "heading": "Não é caso de estudo genérico.",
