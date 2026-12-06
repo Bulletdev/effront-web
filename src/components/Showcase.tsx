@@ -48,11 +48,15 @@ export function Showcase({ children, className, autoplay = 5000 }: Props) {
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
-    const update = () => setTrackWidth(track.offsetWidth);
+    const update = () => {
+      setTrackWidth(track.offsetWidth);
+    };
     update();
     const ro = new ResizeObserver(update);
     ro.observe(track);
-    return () => ro.disconnect();
+    return () => {
+      ro.disconnect();
+    };
   }, []);
 
   const beginDrag = useCallback(
@@ -171,7 +175,9 @@ export function Showcase({ children, className, autoplay = 5000 }: Props) {
             key={i}
             className="showcase-card"
             style={getStyle(i)}
-            onDragStart={(e) => e.preventDefault()}
+            onDragStart={(e) => {
+              e.preventDefault();
+            }}
             onClick={(e) => {
               if (Math.abs(e.clientX - originRef.current) > 10) return;
               if (i !== active) go(i);
