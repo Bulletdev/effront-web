@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { LangSwitch } from "./LangSwitch";
 import { MenuIcon } from "./MenuIcon";
@@ -35,19 +36,52 @@ export function SiteNav({ locale, pathname }: { locale: Locale; pathname: string
           <Link href="/#contato" className="btn-tactical sm">
             {t("talk")}
           </Link>
+          <span className="mx-1 h-5 w-px bg-(--muted-fg)/25" aria-hidden="true" />
+          <a
+            href="https://academy.effront.gg"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${linkClass} inline-flex items-center gap-1.5`}
+          >
+            <Image
+              src="/icons/graduation-cap-white.svg"
+              alt=""
+              aria-hidden
+              width={20}
+              height={20}
+            />
+            <span className="text-base font-semibold" style={{ fontFamily: "var(--font-display)" }}>
+              {t("academy")}
+            </span>
+          </a>
         </div>
 
-        <button
-          type="button"
-          // "grid" utility collides with the design-system .grid class in
-          // globals.css (unlayered, wins over md:hidden) — use flex here
-          className="flex h-11 w-11 items-center justify-center text-(--fg) md:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <MenuIcon open={open} />
-        </button>
+        <div className="flex items-center gap-1 md:hidden">
+          <a
+            href="https://academy.effront.gg"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-11 w-11 items-center justify-center text-(--fg) transition-opacity hover:opacity-70"
+            aria-label="Academy"
+          >
+            <Image
+              src="/icons/graduation-cap-white.svg"
+              alt=""
+              aria-hidden
+              width={20}
+              height={20}
+            />
+          </a>
+          <button
+            type="button"
+            className="flex h-11 w-11 items-center justify-center text-(--fg)"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <MenuIcon open={open} />
+          </button>
+        </div>
       </div>
 
       {open && (

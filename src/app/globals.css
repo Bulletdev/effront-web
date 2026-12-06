@@ -785,9 +785,6 @@ html[lang="ko"] .hero h1 .lead {
   width: clamp(300px, 42vw, 520px);
   border-radius: 16px;
   overflow: hidden;
-  transition:
-    transform 0.5s var(--ease),
-    opacity 0.5s var(--ease);
   cursor: pointer;
 }
 .showcase-card img {
@@ -906,8 +903,9 @@ section {
   letter-spacing: -0.02em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+  color: var(--bg);
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.35);
+  paint-order: stroke fill;
   user-select: none;
   pointer-events: none;
 }
@@ -1405,8 +1403,9 @@ section {
   font-size: clamp(90px, 17vw, 250px);
   line-height: 0.78;
   letter-spacing: -0.02em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+  color: var(--bg);
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.4);
+  paint-order: stroke fill;
   user-select: none;
   transform: translateY(12%);
 }

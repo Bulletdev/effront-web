@@ -3,6 +3,7 @@
     "services": "Servicios",
     "careers": "Empleo",
     "about": "Nosotros",
+    "academy": "Academy",
     "talk": "Hablemos"
   },
   "Footer": {
@@ -306,9 +307,9 @@
     "s1note": "Bricolage Grotesque 800, siempre con el punto dorado, sobre fondo oscuro.",
     "s2": "Colores",
     "rules": "El dorado nunca es un relleno solido en superficies grandes - solo borde, texto, o gradiente a transparente. Sin imagenes de stock de hacker/glitch, sin cliches neon-sobre-negro.",
-    "c1": "Dorado",
-    "c2": "Teal",
-    "c3": "Fondo",
+    "c1": "Blanco",
+    "c2": "Gris",
+    "c3": "Negro",
     "s3": "Tipografía",
     "t1": "Display - títulos",
     "t2": "Cuerpo - texto y UI",
