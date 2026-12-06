@@ -121,6 +121,14 @@ export function Showcase({ children, className, autoplay = 5000 }: Props) {
     [finishDrag],
   );
 
+  const onMouseLeave = useCallback(
+    (e: React.MouseEvent) => {
+      if (draggingRef.current) finishDrag(e.clientX);
+      else startTimer();
+    },
+    [finishDrag, startTimer],
+  );
+
   const getStyle = (i: number): React.CSSProperties => {
     let diff = i - active;
     if (diff > count / 2) diff -= count;
@@ -152,10 +160,7 @@ export function Showcase({ children, className, autoplay = 5000 }: Props) {
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
       onMouseEnter={pause}
-      onMouseLeave={(e) => {
-        if (draggingRef.current) finishDrag(e.clientX);
-        else startTimer();
-      }}
+      onMouseLeave={onMouseLeave}
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}

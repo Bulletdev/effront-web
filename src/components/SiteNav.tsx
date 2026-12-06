@@ -46,7 +46,7 @@ export function SiteNav({ locale, pathname }: { locale: Locale; pathname: string
             <Image
               src="/icons/graduation-cap-white.svg"
               alt=""
-              aria-hidden
+              aria-hidden="true"
               width={20}
               height={20}
             />
@@ -67,7 +67,7 @@ export function SiteNav({ locale, pathname }: { locale: Locale; pathname: string
             <Image
               src="/icons/graduation-cap-white.svg"
               alt=""
-              aria-hidden
+              aria-hidden="true"
               width={20}
               height={20}
             />
